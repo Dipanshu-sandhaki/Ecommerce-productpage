@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXORA - Premium Lifestyle Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- ✦ Product detail modal — separate file, does not touch styles.css -->
+    <link rel="stylesheet" href="product-detail.css">
+</head>
+<body>
+
+    <!-- Announcement bar -->
+    <div class="announcement-bar">
+        ✦ Free shipping on orders over $200 &nbsp;|&nbsp; New arrivals every Friday &nbsp;|&nbsp; Use code <strong>LUXORA10</strong> for 10% off
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo-section">
+            <div class="logo">L</div>
+            <div class="brand-name">LUXORA</div>
+        </div>
+
+        <div class="nav-search-wrap">
+            <div class="nav-search">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                </svg>
+                <input
+                    type="text"
+                    id="globalSearch"
+                    class="nav-search-input"
+                    placeholder="Search products, categories…"
+                    autocomplete="off"
+                    oninput="handleSearch(this.value)"
+                />
+                <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Clear search" aria-label="Clear search">✕</button>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+
+            <!-- ✦ WISHLIST button — mirrors cart button pattern -->
+            <button class="nav-icon-btn wishlist-nav-btn" onclick="toggleWishlistDrawer()" title="Open wishlist" aria-label="Open wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span class="nav-icon-badge" id="wishlistBadge" aria-live="polite">0</span>
+            </button>
+
+            <!-- Cart button -->
+            <button class="nav-icon-btn cart-nav-btn" onclick="toggleCartDrawer()" title="Open bag" aria-label="Open shopping bag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span class="nav-icon-badge" id="cartBadge" aria-live="polite">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main layout -->
+    <div class="container">
+
+        <!-- FILTER SIDEBAR -->
+        <aside class="filter-sidebar">
+            <div class="filter-section">
+                <div class="filter-header-row">
+                    <h3 class="filter-title">Filters</h3>
+                    <button class="reset-btn" onclick="resetFilters()">Reset all</button>
+                </div>
+
+                <p class="sidebar-hint">
+                    Narrow down the collection below. Mix filters for the best results — changes apply instantly.
+                </p>
+
+                <div class="active-filters" id="activeFilters"></div>
+
+                <div class="filter-group">
+                    <h4>
+                        Category
+                        <span class="tooltip-wrap">
+                            <span class="tooltip-icon" aria-label="Help">?</span>
+                            <span class="tooltip-box" role="tooltip">Select one or more categories. Products matching any selected category will appear.</span>
+                        </span>
+                    </h4>
+                    <div class="filter-option">
+                        <input type="checkbox" id="fashion" value="Fashion" onchange="applyFilters()">
+                        <label for="fashion">Fashion</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="accessories" value="Accessories" onchange="applyFilters()">
+                        <label for="accessories">Accessories</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="lifestyle" value="Lifestyle" onchange="applyFilters()">
+                        <label for="lifestyle">Lifestyle</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="home" value="Home" onchange="applyFilters()">
+                        <label for="home">Home Decor</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>
+                        Price Range
+                        <span class="tooltip-wrap">
+                            <span class="tooltip-icon" aria-label="Help">?</span>
+                            <span class="tooltip-box" role="tooltip">Enter min and/or max price then click Apply. Leave blank for no limit on that end.</span>
+                        </span>
+                    </h4>
+                    <p class="filter-hint">Products range from $45 – $399</p>
+                    <div class="price-range">
+                        <div class="price-input">
+                            <input type="number" id="minPrice" placeholder="$ Min" min="0" aria-label="Minimum price">
+                        </div>
+                        <div class="price-input">
+                            <input type="number" id="maxPrice" placeholder="$ Max" min="0" aria-label="Maximum price">
+                        </div>
+                    </div>
+                    <button class="apply-filter-btn" onclick="applyFilters()">Apply Price Filter</button>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Sort By</h4>
+                    <p class="filter-hint">Reorder the collection to suit your preference.</p>
+                    <select class="sort-select" id="sortSelect" onchange="sortProducts()" aria-label="Sort products">
+                        <option value="featured">⭐ Featured</option>
+                        <option value="price-low">↑ Price: Low to High</option>
+                        <option value="price-high">↓ Price: High to Low</option>
+                        <option value="rating">★ Highest Rated</option>
+                        <option value="name">A–Z Name</option>
+                    </select>
+                </div>
+
+                <div class="filter-help-box">
+                    <div class="filter-help-icon">💡</div>
+                    <div>
+                        <strong>Not sure where to start?</strong>
+                        <p>Try Sort → "Highest Rated" to see our most loved items first.</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- PRODUCTS SECTION -->
+        <main class="products-section" id="shop">
+            <div class="products-header">
+                <div class="products-header-left">
+                    <h2>Premium Collection</h2>
+                    <p class="result-count" id="resultCount">Showing all 16 products</p>
+                </div>
+                <div class="view-toggle" role="group" aria-label="View mode">
+                    <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="Grid view" aria-pressed="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    </button>
+                    <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="List view" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="9" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="9" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Skeleton loader -->
+            <div class="skeleton-grid" id="skeletonGrid">
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line xshort"></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line xshort"></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line xshort"></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line xshort"></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line xshort"></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line xshort"></div></div>
+            </div>
+
+            <!-- Products grid -->
+            <div class="products-grid" id="productsGrid"></div>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About LUXORA</h3>
+                <p>Curating premium lifestyle products for the discerning individual. Quality, elegance, and timeless design.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#shop">Shop</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <a href="#shipping">Shipping Info</a>
+                <a href="#returns">Returns</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms &amp; Conditions</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <p>Email: hello@luxora.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Follow us on social media</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LUXORA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════
+         CART DRAWER
+    ═══════════════════════════════════════ -->
+    <div class="drawer-backdrop" id="cartBackdrop" onclick="toggleCartDrawer()" aria-hidden="true"></div>
+    <div class="side-drawer" id="cartDrawer" role="dialog" aria-label="Shopping bag" aria-hidden="true">
+        <div class="drawer-header">
+            <div class="drawer-header-text">
+                <h3>Your Bag</h3>
+                <span class="drawer-count" id="cartDrawerCount">0 items</span>
+            </div>
+            <button class="drawer-close-btn" onclick="toggleCartDrawer()" aria-label="Close bag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-body" id="cartDrawerBody"></div>
+        <div class="drawer-footer" id="cartDrawerFooter">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">$0</strong>
+            </div>
+            <p class="cart-shipping-note" id="cartShippingNote"></p>
+            <button class="checkout-btn" onclick="showToast('Checkout coming soon! 🚀','info')">Proceed to Checkout →</button>
+            <button class="clear-action-btn" onclick="clearCart()">Clear entire bag</button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         WISHLIST DRAWER
+    ═══════════════════════════════════════ -->
+    <div class="drawer-backdrop" id="wishlistBackdrop" onclick="toggleWishlistDrawer()" aria-hidden="true"></div>
+    <div class="side-drawer" id="wishlistDrawer" role="dialog" aria-label="Wishlist" aria-hidden="true">
+        <div class="drawer-header">
+            <div class="drawer-header-text">
+                <h3>Wishlist</h3>
+                <span class="drawer-count" id="wishlistDrawerCount">0 saved</span>
+            </div>
+            <button class="drawer-close-btn" onclick="toggleWishlistDrawer()" aria-label="Close wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="wishlist-hint" id="wishlistHint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            Your saved items — move any to your bag when you're ready to purchase.
+        </div>
+
+        <div class="drawer-body" id="wishlistDrawerBody"></div>
+        <div class="drawer-footer" id="wishlistDrawerFooter">
+            <button class="checkout-btn wishlist-move-all-btn" onclick="moveAllToBag()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                Move All to Bag
+            </button>
+            <button class="clear-action-btn" onclick="clearWishlist()">Remove all saved items</button>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- ✦ Load script.js first so product-detail.js can access its globals -->
+    <script src="script.js"></script>
+    <!-- ✦ Product detail modal — separate file, integrates via document delegation -->
+    <script src="product-detail.js"></script>
+</body>
+</html>
